@@ -13,14 +13,14 @@ object WeChatBillParser {
     )
 
     private val AMOUNT_PATTERNS = listOf(
-        Regex("[¥￥]\s*([0-9]+(?:\.[0-9]{1,2})?)"),
-        Regex("(?:金额|支付|付款|消费|扣款|转账)[:：]?\s*([0-9]+(?:\.[0-9]{1,2})?)"),
-        Regex("([0-9]+(?:\.[0-9]{1,2})?)\s*元")
+        Regex("""[¥￥]\s*([0-9]+(?:\.[0-9]{1,2})?)"""),
+        Regex("""(?:金额|支付|付款|消费|扣款|转账)[:：]?\s*([0-9]+(?:\.[0-9]{1,2})?)"""),
+        Regex("""([0-9]+(?:\.[0-9]{1,2})?)\s*元""")
     )
 
     private val MERCHANT_PATTERNS = listOf(
-        Regex("(?:收款方|商户|商家)[:：]\s*([^\s，,。;；]+)"),
-        Regex("向\s*([^\s，,。]+?)\s*(?:付款|转账|支付)")
+        Regex("""(?:收款方|商户|商家)[:：]\s*([^\s，,。;；]+)"""),
+        Regex("""向\s*([^\s，,。]+?)\s*(?:付款|转账|支付)""")
     )
 
     fun parseNotification(title: String?, text: String?): BillRecord? {
@@ -30,7 +30,6 @@ object WeChatBillParser {
 
         if (combined.isBlank()) return null
 
-        // 过滤收入/退款/普通聊天消息
         if (IGNORE_KEYWORDS.any { combined.contains(it) }) return null
         if (EXPENSE_KEYWORDS.none { combined.contains(it) }) return null
 

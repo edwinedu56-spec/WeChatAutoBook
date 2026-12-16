@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_green">#07C160</color>
+    <color name="primary_green_dark">#059B4C</color>
+    <color name="surface_bg">#F5F7FA</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#1A1D21</color>
+    <color name="text_secondary">#6B7280</color>
+    <color name="warning_bg">#FFF7E6</color>
+    <color name="warning_text">#B25E09</color>
+    <color name="expense_red">#E53935</color>
+</resources>

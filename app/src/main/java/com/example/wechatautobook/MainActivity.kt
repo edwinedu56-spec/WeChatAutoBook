@@ -216,17 +216,14 @@ class MainActivity : AppCompatActivity() {
         val csvFile = File(exportDir, "微信自动记账_${SimpleDateFormat("yyyyMMdd_HHmm", Locale.CHINA).format(Date())}.csv")
         val timeFmt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.CHINA)
 
-        csvFile.writeText(buildString {
+                csvFile.writeText(buildString {
             // UTF-8 BOM 防止 Windows Excel 打开中文乱码
-            append('﻿')
-            append("时间,分类,商户/用途,金额(元),来源,原始通知内容
-")
+            append('\uFEFF')
+            append("时间,分类,商户/用途,金额(元),来源,原始通知内容\n")
             for (b in bills) {
                 val safeMerchant = b.merchant.replace(",", " ")
-                val safeRaw = b.rawText.replace(",", " ").replace("
-", " ")
-                append("${timeFmt.format(Date(b.timestamp))},${b.category},$safeMerchant,${String.format(Locale.CHINA, "%.2f", b.amount)},${b.source},$safeRaw
-")
+                val safeRaw = b.rawText.replace(",", " ").replace("\n", " ")
+                append("${timeFmt.format(Date(b.timestamp))},${b.category},$safeMerchant,${String.format(Locale.CHINA, "%.2f", b.amount)},${b.source},$safeRaw\n")
             }
         }, Charsets.UTF_8)
 
